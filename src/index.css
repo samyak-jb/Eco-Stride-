@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-canvas: #04121b;
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.8);
+  --ink-muted: rgba(255, 255, 255, 0.62);
+  --glass: rgba(255, 255, 255, 0.155);
+  --glass-line: rgba(255, 255, 255, 0.2);
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --e-pen: cubic-bezier(0.37, 0.01, 0.2, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-family: "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    font-feature-settings: "kern" 1;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-bleed map stage vignette (always non-interactive) */
+.map-stage-vignette {
+  pointer-events: none;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(4, 16, 24, 0.34) 0%,
+      rgba(4, 16, 24, 0.2) 40%,
+      rgba(4, 16, 24, 0.06) 78%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgba(4, 16, 24, 0.12) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(4, 16, 24, 0.07), rgba(4, 16, 24, 0.07));
+}
+
+/* Subtle dark low-saturation teal-slate tint on map container */
+.map-dark-filter {
+  filter: saturate(0.68) contrast(1.04) brightness(0.92);
+}
+
+/* Keep native Google Maps Street View Pegman clearly spaced in the open sky */
+.gm-svpc {
+  margin-top: 14px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Liquid-Glass Sidebar Pill */
+.glass-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.125) 0%,
+    rgba(255, 255, 255, 0.135) 13%,
+    rgba(255, 255, 255, 0.098) 34%,
+    rgba(255, 255, 255, 0.092) 100%
+  );
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  border: 1px solid var(--glass-line);
+  border-radius: 26px;
+}
+
+/* Liquid-Glass Circular Tool Buttons (52px) */
+.glass-tool-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  border: 1px solid var(--glass-line);
+  color: #ffffff;
+  transition:
+    background-color 180ms var(--e-out),
+    transform 180ms var(--e-out),
+    border-color 180ms var(--e-out);
+}
+
+.glass-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.glass-tool-btn-active {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+/* Liquid-Glass Pill Chip (36px tall, radius 18px, padding-inline 15px) */
+.glass-chip {
+  position: relative;
+  overflow: hidden;
+  height: 36px;
+  border-radius: 18px;
+  padding-inline: 15px;
+  background: rgba(255, 255, 255, 0.175);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  border: 1px solid var(--glass-line);
+  color: #ffffff;
+}
+
+/* Main Floating Glass Cards (right rail, chat, search, bottom strip) */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.258) 24%,
+    rgba(255, 255, 255, 0.252) 78%,
+    rgba(255, 255, 255, 0.232) 100%
+  );
+  backdrop-filter: blur(26px) saturate(118%);
+  -webkit-backdrop-filter: blur(26px) saturate(118%);
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+}
+
+.glass-card-featured {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.258) 24%,
+    rgba(255, 255, 255, 0.252) 78%,
+    rgba(255, 255, 255, 0.232) 100%
+  );
+  backdrop-filter: blur(26px) saturate(118%);
+  -webkit-backdrop-filter: blur(26px) saturate(118%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 26px;
+}
+
+.glass-card-popup {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 34, 46, 0.72) 0%,
+    rgba(8, 26, 36, 0.78) 100%
+  );
+  backdrop-filter: blur(28px) saturate(125%);
+  -webkit-backdrop-filter: blur(28px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 24px;
+}
+
+.glass-row {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  transition:
+    background-color 180ms var(--e-out),
+    border-color 180ms var(--e-out),
+    transform 180ms var(--e-out);
+}
+
+.glass-row:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.glass-row-active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+.glass-warn {
+  background: rgba(245, 158, 11, 0.18);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  border: 1px solid rgba(253, 230, 138, 0.38);
+  color: #ffffff;
+}
+
+/* One-time specular sheen sweep */
+.sheen-once::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 38%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.17),
+    transparent
+  );
+  transform: skewX(-18deg);
+  animation: sheenSweep 1150ms var(--e-out) 680ms 1 forwards;
+}
+
+@keyframes sheenSweep {
+  from {
+    left: -60%;
+  }
+  to {
+    left: 145%;
+  }
+}
+
+/* Staggered mount animations */
+@keyframes animSidebarIn {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes animHeaderIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes animToolPop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes animChipWipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 18px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+
+@keyframes animHeadlineMask {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes animRailSlide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes animBottomRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes animChartStroke {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes animChartFillWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.enter-sidebar {
+  animation: animSidebarIn 520ms var(--e-out) both;
+}
+
+.enter-header {
+  animation: animHeaderIn 480ms var(--e-out) 60ms both;
+}
+
+.enter-tool {
+  animation: animToolPop 420ms var(--e-out) 140ms both;
+}
+
+.enter-chip {
+  animation: animChipWipe 560ms var(--e-soft) 180ms both;
+}
+
+.enter-headline {
+  animation: animHeadlineMask 620ms var(--e-out) 240ms both;
+}
+
+.enter-rail-1 {
+  animation: animRailSlide 520ms var(--e-out) 180ms both;
+}
+
+.enter-rail-2 {
+  animation: animRailSlide 540ms var(--e-out) 260ms both;
+}
+
+.enter-rail-3 {
+  animation: animRailSlide 560ms var(--e-out) 340ms both;
+}
+
+.enter-bottom {
+  animation: animBottomRise 520ms var(--e-out) 320ms both;
+}
+
+.enter-popup {
+  animation: animHeaderIn 220ms var(--e-out) both;
+}
+
+.chart-stroke-draw {
+  stroke-dasharray: 1000;
+  animation: animChartStroke 1100ms var(--e-pen) 420ms both;
+}
+
+.chart-fill-wipe {
+  animation: animChartFillWipe 1050ms var(--e-soft) 480ms both;
+}
+
+/* Active glowing pip on left sidebar */
+.sidebar-active-pip {
+  width: 5px;
+  height: 29px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.85), 0 0 22px rgba(255, 255, 255, 0.45);
+}
+
+/* Sidebar nav icon button crisp hover */
+.sidebar-icon-btn {
+  color: rgba(255, 255, 255, 0.68);
+  transition:
+    transform 180ms var(--e-out),
+    color 180ms var(--e-out),
+    opacity 180ms var(--e-out),
+    background-color 180ms var(--e-out);
+}
+
+.sidebar-icon-btn:hover {
+  color: #ffffff;
+  opacity: 1;
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-icon-btn-active {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Clean dark glass scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Mobile dock overrides */
+@media (max-width: 860px) {
+  .enter-sidebar,
+  .enter-rail-1,
+  .enter-rail-2,
+  .enter-rail-3 {
+    animation-name: animBottomRise;
+  }
+}
+
+/* Strict reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sheen-once::after {
+    display: none !important;
+  }
+
+  .chart-stroke-draw {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .chart-fill-wipe {
+    clip-path: none !important;
+  }
+}

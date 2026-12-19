@@ -1,0 +1,6 @@
+{
+  "name": "CampusGreen Commute",
+  "description": "A conversational greener commute planner for college students comparing transit, two-wheelers, cycling, walking, auto-rickshaw, and car routes with cost and CO2 savings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
